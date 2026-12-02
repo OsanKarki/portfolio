@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { email, socials } from '../data'
-import { scrollToId, useKathmanduTime } from '../hooks'
+import { socials } from '../data'
+import { scrollToId, useEmail, useKathmanduTime } from '../hooks'
 
 export function Contact() {
   const [copied, setCopied] = useState(false)
   const time = useKathmanduTime()
+  const email = useEmail()
 
   const copyEmail = async () => {
     try {

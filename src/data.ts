@@ -1,4 +1,6 @@
-export const email = 'oceankarki10@gmail.com'
+// Stored encoded so the address never appears as plain text in the HTML or JS bundle.
+// It is decoded in the browser after the page mounts (see useEmail in hooks.ts).
+export const encodedEmail = ['b2NlYW5rYXJraTEw', 'Z21haWwuY29t'] as const
 export const resumeUrl = './Osan_Karki_Resume.pdf'
 
 export const socials = [

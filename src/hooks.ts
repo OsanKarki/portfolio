@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { encodedEmail } from './data'
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -41,4 +42,10 @@ export function useRevealOnScroll() {
 
 export function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+}
+
+/** Decodes the contact email in the browser, so it never appears in fetched HTML or the bundle text. */
+export function useEmail() {
+  const [email] = useState(() => encodedEmail.map((part) => atob(part)).join('@'))
+  return email
 }

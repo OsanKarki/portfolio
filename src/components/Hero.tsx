@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
 import { ArrowDown } from 'lucide-react'
-import { email } from '../data'
-import { prefersReducedMotion, scrollToId, useKathmanduTime } from '../hooks'
+import { prefersReducedMotion, scrollToId, useEmail, useKathmanduTime } from '../hooks'
 
 function Word({ text, className, offset }: { text: string; className: string; offset: number }) {
   return (
@@ -15,6 +14,7 @@ function Word({ text, className, offset }: { text: string; className: string; of
 }
 
 export function Hero() {
+  const email = useEmail()
   const heroRef = useRef<HTMLElement>(null)
   const portraitRef = useRef<HTMLDivElement>(null)
   const [isLensActive, setIsLensActive] = useState(false)

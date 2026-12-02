@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { email, navItems } from '../data'
-import { scrollToId } from '../hooks'
+import { navItems } from '../data'
+import { scrollToId, useEmail } from '../hooks'
 
 const sectionIds = ['home', ...navItems.map((item) => item.id)]
 
 export function Header() {
+  const email = useEmail()
   const [active, setActive] = useState('home')
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
